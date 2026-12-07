@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script defer src="script.js"></script>
+    <title>Лабораторная работа номер two</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            font-family: Arial, sans-serif;
+            color: #32383f;
+        }
+
+        header {
+            padding: 14px;
+            border: 1px solid #a29b9b;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .main {
+            display: flex;
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        .left-section,
+        .table-right {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .left-section {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .input-section {
+            display: flex;
+            gap: 12px;
+        }
+
+        .input-left,
+        .input-right,
+        .canvas-section,
+        .table-right,
+        .server-info {
+            border: 1px solid #ebe8e8;
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .input-left,
+        .input-right {
+            flex: 1;
+        }
+
+        .input-block {
+            display: grid;
+            gap: 8px;
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+        }
+
+        .field-title {
+            font-weight: bold;
+        }
+
+        .check-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+        }
+
+        .check {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .check input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+        }
+
+        .input-block label[for] {
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        select,
+        button {
+            width: 100%;
+            min-height: 34px;
+            padding: 6px 8px;
+            font: inherit;
+        }
+
+        .input-block button {
+            cursor: pointer;
+        }
+
+        #y-error {
+            color: #b42318;
+            min-height: 18px;
+            font-size: 13px;
+        }
+
+        .input-right {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        #r-label {
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .canvas-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+        }
+
+        canvas {
+            display: block;
+            width: min(100%, 460px);
+            height: auto;
+        }
+
+        .table-right {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 680px;
+        }
+
+        .table-scroll {
+            overflow: auto;
+            min-height: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th, td {
+            border: 1px solid #c0b4b4;
+            padding: 8px;
+            white-space: nowrap;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: #c0baba;
+        }
+
+        caption {
+            font-weight: bold;
+            padding: 8px;
+        }
+
+        #clear-button {
+            cursor: pointer;
+        }
+
+        .hit-true {
+            color: #16803c;
+            font-weight: bold;
+        }
+
+        .hit-false {
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        .server-info h3 {
+            margin-top: 0;
+            font-size: 16px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .server-info div {
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .main {
+                flex-direction: column;
+            }
+            .table-right {
+                max-height: 420px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 8px;
+            }
+            .input-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>Карцев Даниил Денисович, ИСУ: 505080, группа P3213</header>
+<div class="main">
+    <div class="left-section">
+        <div class="input-section">
+            <div class="input-left">
+                <form class="input-block" id="point-form" novalidate>
+                    <div class="field">
+                        <label for="x-input">Координата X (от -3 до 3)</label>
+                        <input type="text" id="x-input" name="x" value="0" inputmode="decimal" autocomplete="off" placeholder="Например, 1.25">
+                    </div>
+                    <div class="field">
+                        <span class="field-title">Координата Y</span>
+                        <div class="check-grid" id="y-group">
+                            <label class="check"><input type="checkbox" name="y" value="-5"> -5</label>
+                            <label class="check"><input type="checkbox" name="y" value="-4"> -4</label>
+                            <label class="check"><input type="checkbox" name="y" value="-3"> -3</label>
+                            <label class="check"><input type="checkbox" name="y" value="-2"> -2</label>
+                            <label class="check"><input type="checkbox" name="y" value="-1"> -1</label>
+                            <label class="check"><input type="checkbox" name="y" value="0" checked> 0</label>
+                            <label class="check"><input type="checkbox" name="y" value="1"> 1</label>
+                            <label class="check"><input type="checkbox" name="y" value="2"> 2</label>
+                            <label class="check"><input type="checkbox" name="y" value="3"> 3</label>
+                        </div>
+                    </div>
+                    <button type="submit">Проверить</button>
+                    <div id="y-error" role="alert" aria-live="polite"></div>
+                </form>
+            </div>
+            <div class="input-right">
+                <span id="r-label">Радиус R</span>
+                <div class="check-grid" id="r-group">
+                    <label class="check"><input type="checkbox" name="radio" value="1"> 1</label>
+                    <label class="check"><input type="checkbox" name="radio" value="2"> 2</label>
+                    <label class="check"><input type="checkbox" name="radio" value="3" checked> 3</label>
+                    <label class="check"><input type="checkbox" name="radio" value="4"> 4</label>
+                    <label class="check"><input type="checkbox" name="radio" value="5"> 5</label>
+                </div>
+            </div>
+        </div>
+        <div class="canvas-section">
+            <canvas height="460" width="460" id="canvas" aria-label="Координатная плоскость"></canvas>
+        </div>
+    </div>
+    <div class="table-right">
+        
+        <div class="server-info">
+            <h3>Информация о сервере</h3>
+            <div><b>Статус:</b> <span id="server-status" style="color: gray;">Проверка...</span></div>
+            <div><b>Время до сервера:</b> <span id="server-ping">-</span> мс</div>
+            <div><b>Время на сервере:</b> <span id="server-work-time">-</span> мс</div>
+            <div><b>Общее время:</b> <span id="server-total-time">-</span> мс</div>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <caption>История проверок</caption>
+                <thead><tr><th>X</th><th>Y</th><th>R</th><th>Попадание</th><th>Дата и время</th><th>Время работы, мс</th></tr></thead>
+                <tbody id="results-body"></tbody>
+            </table>
+        </div>
+        <button type="button" id="clear-button">Очистить историю</button>
+    </div>
+</div>
+</body>
+</html>
